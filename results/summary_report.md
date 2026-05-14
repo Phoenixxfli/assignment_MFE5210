@@ -4,6 +4,22 @@ Selected factors: 10
 Maximum absolute pairwise correlation: 0.495
 Average selected factor Sharpe ratio: 0.46
 Equal-weight composite Sharpe ratio: 1.30
+OOS period: 2017-01-03 to 2018-02-06
+Average selected factor OOS Sharpe ratio: -0.04
+Equal-weight submitted alpha OOS Sharpe ratio: 0.10
+
+## Submitted Alpha OOS Performance
+
+| submitted set | asset / universe | OOS range | number of factors | average individual Sharpe | composite / mega-alpha Sharpe | max signal correlation |
+| --- | --- | --- | --- | --- | --- | --- |
+| Batch A | not specified | not specified | 3 | 0.5500 | not specified | not specified |
+| Batch B | not specified | not specified | 9 | -0.2456 | not specified | not specified |
+| Batch C | not specified | not specified | 10 | 1.1360 | not specified | not specified |
+| Batch D | not specified | not specified | 9 | 0.4829 | not specified | not specified |
+| SA main continuous | SA主连 | 2025-09-30 to 2025-12-31 | 10 | 3.5146 | 0.488276 static / 0.105498 dynamic | not specified |
+| dynamic_alphaforge_lite | BTC/USDT, Binance daily bars | 2024-12-08 to 2026-04-21 | 10 | -0.1100 equal-weight | 0.1055 dynamic | 0.424 |
+
+For dynamic_alphaforge_lite, the OOS Sharpe is 0.1055, annual return is 0.5505%, annual volatility is 11.8451%, max drawdown is -17.8353%, and win rate is 51.92%. The maximum pairwise signal correlation is 0.424, which satisfies the 0.50 correlation constraint.
 
 ## Selected Factor Performance
 
@@ -19,6 +35,29 @@ Equal-weight composite Sharpe ratio: 1.30
 | acceleration_20_60 | 1198 | 3.05% | 10.03% | 0.30 | -20.02% | 53.51% |
 | return_skew_reversal_60 | 1198 | 0.68% | 5.60% | 0.12 | -9.93% | 48.66% |
 | intraday_reversal_1 | 1258 | 0.31% | 9.04% | 0.03 | -18.57% | 48.33% |
+
+## OOS Performance of Submitted Alphas
+
+The out-of-sample period starts after the training cutoff used for sign calibration and factor selection.
+
+| factor | observations | annual_return | annual_volatility | sharpe | max_drawdown | hit_rate |
+| --- | --- | --- | --- | --- | --- | --- |
+| volume_zscore_20 | 276 | -6.09% | 5.10% | -1.19 | -9.13% | 47.46% |
+| overnight_mom_5 | 276 | 5.40% | 7.79% | 0.69 | -7.28% | 48.55% |
+| intraday_mom_5 | 276 | 1.32% | 8.19% | 0.16 | -9.16% | 48.91% |
+| risk_adjusted_mom_20 | 276 | -4.54% | 8.85% | -0.51 | -9.25% | 47.83% |
+| dollar_volume_20 | 276 | -3.86% | 5.27% | -0.73 | -6.01% | 47.46% |
+| overnight_reversal_1 | 276 | 2.82% | 8.35% | 0.34 | -8.99% | 49.28% |
+| low_vol_60 | 276 | -2.11% | 10.01% | -0.21 | -14.50% | 49.64% |
+| acceleration_20_60 | 276 | 10.14% | 9.60% | 1.06 | -5.92% | 57.61% |
+| return_skew_reversal_60 | 276 | 0.80% | 5.15% | 0.16 | -7.02% | 48.55% |
+| intraday_reversal_1 | 276 | -1.10% | 8.32% | -0.13 | -9.67% | 46.01% |
+
+## OOS Performance of Submitted Alpha Composite
+
+| index | observations | annual_return | annual_volatility | sharpe | max_drawdown | hit_rate |
+| --- | --- | --- | --- | --- | --- | --- |
+| selected_composite | 276 | 0.28% | 2.83% | 0.10 | -2.91% | 46.74% |
 
 ## Selected Factor Definitions
 

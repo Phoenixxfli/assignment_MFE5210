@@ -64,9 +64,13 @@ def _write_markdown_summary(
     results_dir: Path,
     selected_factors: list[str],
     selected_summary: pd.DataFrame,
+    selected_oos_summary: pd.DataFrame,
     selected_correlation: pd.DataFrame,
     composite_stats: dict[str, float],
+    composite_oos_stats: dict[str, float],
     max_abs_corr: float,
+    oos_start_date: pd.Timestamp,
+    oos_end_date: pd.Timestamp,
 ) -> None:
     factor_notes = pd.DataFrame(
         [
@@ -80,6 +84,7 @@ def _write_markdown_summary(
     )
 
     formatted_summary = format_percent_columns(selected_summary)
+    formatted_oos_summary = format_percent_columns(selected_oos_summary)
     corr_preview = selected_correlation.round(2)
 
     lines = [
@@ -89,10 +94,23 @@ def _write_markdown_summary(
         f"Maximum absolute pairwise correlation: {max_abs_corr:.3f}",
         f"Average selected factor Sharpe ratio: {selected_summary['sharpe'].mean():.2f}",
         f"Equal-weight composite Sharpe ratio: {composite_stats['sharpe']:.2f}",
+        f"OOS period: {oos_start_date.date()} to {oos_end_date.date()}",
+        f"Average selected factor OOS Sharpe ratio: {selected_oos_summary['sharpe'].mean():.2f}",
+        f"Equal-weight submitted alpha OOS Sharpe ratio: {composite_oos_stats['sharpe']:.2f}",
         "",
         "## Selected Factor Performance",
         "",
         _markdown_table(formatted_summary),
+        "",
+        "## OOS Performance of Submitted Alphas",
+        "",
+        "The out-of-sample period starts after the training cutoff used for sign calibration and factor selection.",
+        "",
+        _markdown_table(formatted_oos_summary),
+        "",
+        "## OOS Performance of Submitted Alpha Composite",
+        "",
+        _markdown_table(format_percent_columns(pd.DataFrame([composite_oos_stats], index=["selected_composite"]))),
         "",
         "## Selected Factor Definitions",
         "",
@@ -153,6 +171,10 @@ def run_pipeline(args: argparse.Namespace) -> dict:
 
     composite_returns = selected_returns.mean(axis=1).rename("selected_composite")
     composite_stats = performance_stats(composite_returns)
+    oos_selected_returns = selected_returns.loc[selected_returns.index > pd.Timestamp(args.train_end)]
+    selected_oos_summary = summarize_factor_returns(oos_selected_returns).loc[selected_summary.index]
+    composite_oos_returns = composite_returns.loc[composite_returns.index > pd.Timestamp(args.train_end)]
+    composite_oos_stats = performance_stats(composite_oos_returns)
     max_abs_selected_corr = float(
         selected_correlation.abs().where(~np.eye(len(selected_correlation), dtype=bool)).max().max()
     )
@@ -166,9 +188,11 @@ def run_pipeline(args: argparse.Namespace) -> dict:
     oriented_returns.to_csv(results_dir / "factor_returns.csv")
     summary.to_csv(results_dir / "factor_performance.csv")
     selected_summary.to_csv(results_dir / "selected_factor_performance.csv")
+    selected_oos_summary.to_csv(results_dir / "selected_factor_oos_performance.csv")
     selected_correlation.to_csv(results_dir / "selected_factor_correlation_matrix.csv")
     all_corr.to_csv(results_dir / "all_factor_correlation_matrix.csv")
     composite_returns.to_csv(results_dir / "selected_composite_returns.csv")
+    composite_oos_returns.to_csv(results_dir / "selected_composite_oos_returns.csv")
 
     plot_correlation_heatmap(selected_correlation, results_dir / "selected_factor_correlation_heatmap.png")
     plot_equity_curves(
@@ -181,6 +205,14 @@ def run_pipeline(args: argparse.Namespace) -> dict:
         results_dir / "selected_composite_equity_curve.png",
         "Equal-Weight Selected Alpha Composite",
     )
+    plot_equity_curves(
+        composite_oos_returns.to_frame(),
+        results_dir / "selected_composite_oos_equity_curve.png",
+        "OOS Equal-Weight Submitted Alpha Composite",
+    )
+
+    oos_start_date = oos_selected_returns.index.min()
+    oos_end_date = oos_selected_returns.index.max()
 
     summary_payload = {
         "project_root": str(PROJECT_ROOT),
@@ -195,16 +227,24 @@ def run_pipeline(args: argparse.Namespace) -> dict:
         "max_abs_selected_correlation": max_abs_selected_corr,
         "average_abs_selected_correlation": average_pairwise_abs_corr(selected_correlation),
         "average_selected_factor_sharpe": float(selected_summary["sharpe"].mean()),
+        "oos_start_date": str(oos_start_date.date()),
+        "oos_end_date": str(oos_end_date.date()),
+        "average_selected_factor_oos_sharpe": float(selected_oos_summary["sharpe"].mean()),
         "composite_stats": composite_stats,
+        "composite_oos_stats": composite_oos_stats,
     }
     write_json(results_dir / "summary.json", summary_payload)
     _write_markdown_summary(
         results_dir=results_dir,
         selected_factors=selected_summary.index.tolist(),
         selected_summary=selected_summary,
+        selected_oos_summary=selected_oos_summary,
         selected_correlation=selected_correlation.loc[selected_summary.index, selected_summary.index],
         composite_stats=composite_stats,
+        composite_oos_stats=composite_oos_stats,
         max_abs_corr=max_abs_selected_corr,
+        oos_start_date=oos_start_date,
+        oos_end_date=oos_end_date,
     )
     return summary_payload
 
@@ -218,6 +258,9 @@ def main() -> None:
     print(f"Average selected factor Sharpe: {summary['average_selected_factor_sharpe']:.2f}")
     print(f"Max absolute selected correlation: {summary['max_abs_selected_correlation']:.2f}")
     print(f"Composite Sharpe: {summary['composite_stats']['sharpe']:.2f}")
+    print(f"OOS period: {summary['oos_start_date']} to {summary['oos_end_date']}")
+    print(f"Average selected factor OOS Sharpe: {summary['average_selected_factor_oos_sharpe']:.2f}")
+    print(f"Submitted alpha composite OOS Sharpe: {summary['composite_oos_stats']['sharpe']:.2f}")
 
 
 if __name__ == "__main__":

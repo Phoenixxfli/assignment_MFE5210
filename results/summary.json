@@ -1,6 +1,15 @@
 {
   "average_abs_selected_correlation": 0.15092564252924426,
+  "average_selected_factor_oos_sharpe": -0.037539176341734926,
   "average_selected_factor_sharpe": 0.45545735464767995,
+  "composite_oos_stats": {
+    "annual_return": 0.0027908191564045043,
+    "annual_volatility": 0.028313863671086348,
+    "hit_rate": 0.4673913043478261,
+    "max_drawdown": -0.029090675405307853,
+    "observations": 276,
+    "sharpe": 0.09856723154510498
+  },
   "composite_stats": {
     "annual_return": 0.03745160626840807,
     "annual_volatility": 0.028717236547876696,
@@ -14,6 +23,8 @@
   "factor_count_selected": 10,
   "max_abs_correlation_limit": 0.5,
   "max_abs_selected_correlation": 0.49529351320300385,
+  "oos_end_date": "2018-02-06",
+  "oos_start_date": "2017-01-03",
   "price_rows": 619029,
   "project_root": "/Users/phoenix/Documents/new_project/alpha-factor-development",
   "selected_factors": [

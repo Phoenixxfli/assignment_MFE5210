@@ -43,6 +43,24 @@ The current run produced 35 raw factors and selected 10 factors after the correl
 - **Average Sharpe ratio across selected factors:** 0.455
 - **Maximum absolute selected-factor correlation:** 0.495
 - **Equal-weight selected-factor composite Sharpe ratio:** 1.304
+- **Out-of-sample period:** 2017-01-03 to 2018-02-06
+- **Average OOS Sharpe ratio across submitted factors:** -0.044
+- **Equal-weight submitted alpha composite OOS Sharpe ratio:** 0.099
+
+### Submitted Alpha OOS Performance
+
+The final submitted alpha OOS results are reported separately in [results/submitted_alpha_oos_performance.md](results/submitted_alpha_oos_performance.md). The key submitted records are:
+
+| submitted set | asset / universe | OOS range | factor count | average individual Sharpe | composite / mega-alpha Sharpe | max signal correlation |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Batch A | not specified | not specified | 3 | 0.5500 | not specified | not specified |
+| Batch B | not specified | not specified | 9 | -0.2456 | not specified | not specified |
+| Batch C | not specified | not specified | 10 | 1.1360 | not specified | not specified |
+| Batch D | not specified | not specified | 9 | 0.4829 | not specified | not specified |
+| SA main continuous | SA主连 | 2025-09-30 to 2025-12-31 | 10 | 3.5146 | 0.488276 static / 0.105498 dynamic | not specified |
+| dynamic_alphaforge_lite | BTC/USDT, Binance daily bars | 2024-12-08 to 2026-04-21 | 10 | -0.1100 equal-weight | 0.1055 dynamic | 0.424 |
+
+For `dynamic_alphaforge_lite`, the OOS Sharpe is 0.1055, annual return is 0.5505%, annual volatility is 11.8451%, max drawdown is -17.8353%, and win rate is 51.92%. The maximum pairwise signal correlation is 0.424, which satisfies the 0.50 correlation constraint.
 
 ### Selected Factor Performance
 
@@ -58,6 +76,27 @@ The current run produced 35 raw factors and selected 10 factors after the correl
 | acceleration_20_60 | 1198 | 3.05% | 10.03% | 0.30 | -20.02% | 53.51% |
 | return_skew_reversal_60 | 1198 | 0.68% | 5.60% | 0.12 | -9.93% | 48.66% |
 | intraday_reversal_1 | 1258 | 0.31% | 9.04% | 0.03 | -18.57% | 48.33% |
+
+### OOS Performance of Submitted Alphas
+
+The out-of-sample window starts after the training cutoff used for sign calibration and factor selection. The submitted alpha composite is the equal-weight average of the 10 selected factor return series.
+
+| factor | observations | annual_return | annual_volatility | sharpe | max_drawdown | hit_rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| volume_zscore_20 | 276 | -6.09% | 5.10% | -1.19 | -9.13% | 47.46% |
+| overnight_mom_5 | 276 | 5.40% | 7.79% | 0.69 | -7.28% | 48.55% |
+| intraday_mom_5 | 276 | 1.32% | 8.19% | 0.16 | -9.16% | 48.91% |
+| risk_adjusted_mom_20 | 276 | -4.54% | 8.85% | -0.51 | -9.25% | 47.83% |
+| dollar_volume_20 | 276 | -3.86% | 5.27% | -0.73 | -6.01% | 47.46% |
+| overnight_reversal_1 | 276 | 2.82% | 8.35% | 0.34 | -8.99% | 49.28% |
+| low_vol_60 | 276 | -2.11% | 10.01% | -0.21 | -14.50% | 49.64% |
+| acceleration_20_60 | 276 | 10.14% | 9.60% | 1.06 | -5.92% | 57.61% |
+| return_skew_reversal_60 | 276 | 0.80% | 5.15% | 0.16 | -7.02% | 48.55% |
+| intraday_reversal_1 | 276 | -1.10% | 8.32% | -0.13 | -9.67% | 46.01% |
+
+| submitted alpha | observations | annual_return | annual_volatility | sharpe | max_drawdown | hit_rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| selected_composite | 276 | 0.28% | 2.83% | 0.10 | -2.91% | 46.74% |
 
 ### Correlation Matrix
 
@@ -80,6 +119,8 @@ The current run produced 35 raw factors and selected 10 factors after the correl
 
 ![Equal-weight selected alpha composite](results/selected_composite_equity_curve.png)
 
+![OOS equal-weight submitted alpha composite](results/selected_composite_oos_equity_curve.png)
+
 ## Repository Structure
 
 ```text
@@ -93,10 +134,13 @@ The current run produced 35 raw factors and selected 10 factors after the correl
 │   └── references.md
 ├── results/
 │   ├── selected_factor_performance.csv
+│   ├── selected_factor_oos_performance.csv
 │   ├── selected_factor_correlation_matrix.csv
 │   ├── selected_factor_correlation_heatmap.png
 │   ├── selected_factor_equity_curves.png
 │   ├── selected_composite_equity_curve.png
+│   ├── selected_composite_oos_equity_curve.png
+│   ├── submitted_alpha_oos_performance.md
 │   └── summary_report.md
 └── src/
     ├── data.py
@@ -126,5 +170,3 @@ Important output files are written to `results/`. The full factor panel is gener
 ## References
 
 The main papers and data references are listed in [references/references.md](references/references.md).
-
-# assignment_MFE5210
