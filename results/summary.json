@@ -1,0 +1,33 @@
+{
+  "average_abs_selected_correlation": 0.15092564252924426,
+  "average_selected_factor_sharpe": 0.45545735464767995,
+  "composite_stats": {
+    "annual_return": 0.03745160626840807,
+    "annual_volatility": 0.028717236547876696,
+    "hit_rate": 0.5540540540540541,
+    "max_drawdown": -0.029726336518600682,
+    "observations": 1258,
+    "sharpe": 1.304150773907846
+  },
+  "end_date": "2018-02-07",
+  "factor_count_raw": 35,
+  "factor_count_selected": 10,
+  "max_abs_correlation_limit": 0.5,
+  "max_abs_selected_correlation": 0.49529351320300385,
+  "price_rows": 619029,
+  "project_root": "/Users/phoenix/Documents/new_project/alpha-factor-development",
+  "selected_factors": [
+    "return_skew_reversal_60",
+    "volume_zscore_20",
+    "dollar_volume_20",
+    "overnight_reversal_1",
+    "overnight_mom_5",
+    "low_vol_60",
+    "risk_adjusted_mom_20",
+    "intraday_mom_5",
+    "acceleration_20_60",
+    "intraday_reversal_1"
+  ],
+  "start_date": "2013-02-08",
+  "train_end_date": "2016-12-30"
+}

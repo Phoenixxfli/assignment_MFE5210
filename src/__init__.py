@@ -1,0 +1,2 @@
+"""Alpha factor research package."""
+
